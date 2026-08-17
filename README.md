@@ -1,9 +1,18 @@
 # logrot-cli
 
-Gzip nginx access logs once they pass a size threshold, then keep the newest few archives.
+Rotates nginx access logs by size: gzip the closed file, truncate the source, keep the
+newest N archives. Every rotation lands in a sqlite table, and `--report` dumps that
+table as CSV.
 
 ```sh
 python -m logrot.cli --dir /var/log/nginx --max-bytes 10485760 --keep 7
+python -m logrot.cli --dir /var/log/nginx --report rotations.csv
+```
+
+Tests:
+
+```sh
+python -m unittest discover -s tests
 ```
 
 Source: https://github.com/he-blue-android/logrot-cli
