@@ -86,3 +86,13 @@ class CliTest(RotationTestCase):
             rows = list(csv.reader(handle))
         self.assertEqual(rows[0], ['source', 'archive', 'bytes', 'rotated_at'])
         self.assertEqual(len(rows), 2)
+
+
+class GuardTest(RotationTestCase):
+    def test_zero_keep_exits_two(self):
+        code = main(['--dir', str(self.dir), '--db', str(self.db), '--keep', '0'])
+        self.assertEqual(code, 2)
+
+    def test_zero_max_bytes_exits_two(self):
+        code = main(['--dir', str(self.dir), '--db', str(self.db), '--max-bytes', '0'])
+        self.assertEqual(code, 2)
